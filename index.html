@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+    <!-- font awesome 5-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+
+    <!-- bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"
+        defer></script>
+
+    <script src="script.js" defer></script>
+
+    <!-- css-->
+
+    <style>
+        * {
+            padding: 0px;
+            margin: 0px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* header*/
+        .titleMedia {
+            font-weight: bold;
+        }
+
+        #conteudoHeader {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        #temas button {
+            padding: 6px;
+            border: 2px solid #000;
+        }
+
+        header {
+            border-bottom: 2px solid #dcdcdc;
+            padding-bottom: 10px;
+        }
+
+        .title-caixaNotas {
+            background-color: rgb(223, 220, 220);
+            padding: 20px;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-bottom: 2px solid #000;
+        }
+
+        .text-historico {
+            background-color: rgb(223, 220, 220);
+            padding: 20px;
+            margin-top: 40px;
+
+        }
+
+        /*main */
+
+        #notas {
+            text-align: center;
+
+
+
+            margin-top: 50px;
+
+        }
+
+        #notas input {
+            border: 1px solid #000;
+
+        }
+
+        .fa-trash {
+            color: red;
+        }
+
+        .text-mediaFinal {
+            font-weight: bolder;
+        }
+
+        .text-historico {
+            font-size: 23px;
+            font-weight: bolder;
+            text-transform: uppercase;
+        }
+
+        .tabelaNotas h5 {
+            font-weight: bolder;
+            text-transform: uppercase;
+            background-color: aliceblue;
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        .tabelaNotas {
+            border: 1px solid #000;
+            padding: 10px;
+        }
+
+        #caixaNotas {
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="cabecalho"> <!-- header-->
+
+        <div class="container row" id="conteudoHeader">
+
+
+            <div class="titleBox col-md-4">
+                <h1 class="titleMedia mt-4"> <!-- title média-->
+                    Calculadora de Média
+
+                </h1> <!-- title média-->
+
+            </div>
+
+
+            <div id="temas" class="mt-4 col-md-4">
+
+                <button class="btn btn-dark" data-cor="escuro">Escuro</button>
+
+                <button class="btn btn-secondary" data-cor="cinza">Cinza</button>
+
+                <button class="btn btn-light" data-cor="claro">Claro</button>
+
+                <button class="btn btn-primary" data-cor="azul">Azul</button>
+
+            </div>
+
+        </div>
+    </header> <!-- header-->
+
+
+    <main id="conteudoPrincipal"> <!-- main-->
+
+
+        <div class="container bg-light"> <!-- container-->
+
+            <div class="row"> <!-- row-->
+
+                <div class="col-md-12 mx-auto">
+
+                    <p class="text-center mt-3 text-danger text-uppercase textErro"></p>
+
+                    <h5 class="ms-3 mt-5 title-caixaNotas">Insira suas notas</h5>
+
+                    <div id="notas" class="mx-auto">
+
+                        <div id="caixaNotas" class="d-flex justify-content-center"> <!-- caixaNotas-->
+
+                        </div>
+
+
+                        <button class="btn btn-primary w-50 btn-lg" id="botaoAdicionarNotas"> <i
+                                class="fas fa-plus"></i>
+                            Adicionar nota</button>
+
+                        <hr>
+
+                        <button class="btn btn-primary w-50 btn-lg mt-4" id="botaoCalcularMedia">
+                            Calcular média
+                        </button>
+
+
+                        <div class="notaMinina">
+
+                            <input type="text" class="form-control w-25 mt-5" id="notaMinima" placeholder="Nota minima"
+                                type="number">
+                        </div>
+                        <hr>
+
+                        <p class="text-mediaFinal">Média final <span id="mediaFinal">--</span></p>
+
+
+
+                        <div class="progress">
+                            <div class="progress-bar"></div>
+                        </div>
+
+
+
+
+
+
+                    </div>
+
+
+                    <div id="historicoNotas"> <!-- historicoNotas-->
+
+                        <h5 class="text-historico">Histórico de notas</h5>
+
+
+                        <div class="tabelaNotas row mt-5">
+
+                            <div class="col-md-4">
+                                <h5>Tentativa</h5>
+
+                                <div id="dadosTentativa">
+
+                                </div>
+
+
+                            </div>
+                            <div class="col-md-4">
+
+                                <h5>Notas</h5>
+
+
+                                <div id="dadosNota">
+                                </div>
+
+                            </div>
+                            <div class="col-md-4">
+
+                                <h5>Nota minima</h5>
+
+
+                                <div id="dadosNotaMinima">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div><!-- historicoNotas-->
+
+
+
+
+
+
+                </div>
+
+            </div><!-- row-->
+
+
+        </div> <!-- container-->
+
+    </main> <!-- main-->
+
+
+
+
+
+
+</body>
+
+</html>
